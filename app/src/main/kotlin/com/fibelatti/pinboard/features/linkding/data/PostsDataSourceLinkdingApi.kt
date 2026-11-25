@@ -151,7 +151,7 @@ internal class PostsDataSourceLinkdingApi @Inject constructor(
 
     private suspend fun deleteBookmarkRemote(post: Post): Result<Unit> {
         val networkResult = resultFromNetwork {
-            require(linkdingApi.deleteBookmark(id = post.id))
+            linkdingApi.deleteBookmark(id = post.id)
         }
 
         return networkResult.fold(

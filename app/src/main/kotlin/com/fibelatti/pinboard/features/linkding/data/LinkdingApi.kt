@@ -47,9 +47,12 @@ internal class LinkdingApi @Inject constructor(
         setBody(bookmarkRemote)
     }.body()
 
+    // expectSuccess = true makes a non-2xx throw, so there is no status to check here
     suspend fun deleteBookmark(
         id: String,
-    ): Boolean = httpClient.delete(urlString = "api/bookmarks/$id/").status.isSuccess()
+    ) {
+        httpClient.delete(urlString = "api/bookmarks/$id/")
+    }
 
     suspend fun getArchivedBookmarks(
         offset: Int? = null,
