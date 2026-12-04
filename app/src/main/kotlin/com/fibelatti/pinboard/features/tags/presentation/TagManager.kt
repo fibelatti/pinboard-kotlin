@@ -69,7 +69,7 @@ fun TagManager(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         val keyboardController = LocalSoftwareKeyboardController.current
-        val keyboardAction = {
+        val keyboardAction: () -> Unit = {
             when (val text = searchTagInput.trim()) {
                 "" -> keyboardController?.hide()
                 else -> onAddTagClick(text)

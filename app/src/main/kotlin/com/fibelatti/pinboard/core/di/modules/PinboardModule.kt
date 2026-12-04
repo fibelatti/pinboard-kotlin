@@ -57,7 +57,7 @@ object PinboardModule {
                 validateResponse { response ->
                     // Unfortunately nothing can be done if the server is acting up.
                     if (response.status == HttpStatusCode.InternalServerError) {
-                        coRunCatching {
+                        val _ = coRunCatching {
                             // Although, the action may have succeeded despite the 500 status code.
                             if (response.body<GenericResponseDto>().isDone) {
                                 // In that case, no need to abort.
