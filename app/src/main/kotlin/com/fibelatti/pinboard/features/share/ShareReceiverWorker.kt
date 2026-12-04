@@ -70,11 +70,11 @@ class ShareReceiverWorker @AssistedInject constructor(
         )
 
         return extractUrl(params = url)
-            .coMapCatching { (extractedUrl: String, highlightedText: String?) ->
+            .coMapCatching { extractedUrl: ExtractUrl.ExtractedUrl ->
                 val getPreviewParams = GetUrlPreview.Params(
-                    url = extractedUrl,
+                    url = extractedUrl.url,
                     title = title,
-                    highlightedText = highlightedText,
+                    highlightedText = extractedUrl.highlightedText,
                 )
 
                 val urlPreview: UrlPreview = getUrlPreview(params = getPreviewParams)

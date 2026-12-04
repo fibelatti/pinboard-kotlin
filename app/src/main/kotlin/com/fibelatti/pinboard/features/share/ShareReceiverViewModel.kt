@@ -89,10 +89,10 @@ class ShareReceiverViewModel @Inject constructor(
         appModeProvider.setSelection(appMode = service)
 
         extractUrl(params = request.url)
-            .coMapCatching { (extractedUrl, highlightedText) ->
+            .coMapCatching { (url, highlightedText) ->
                 val preview = getUrlPreview(
                     GetUrlPreview.Params(
-                        url = extractedUrl,
+                        url = url,
                         title = request.title,
                         highlightedText = highlightedText,
                     ),
@@ -130,9 +130,9 @@ class ShareReceiverViewModel @Inject constructor(
     }
 
     private fun editBookmark(urlPreview: UrlPreview) {
-        val (finalUrl: String, title: String, description: String?) = urlPreview
+        val (url: String, title: String, description: String?) = urlPreview
         val newPost = Post(
-            url = finalUrl,
+            url = url,
             title = title,
             description = description
                 ?.let { if (userRepository.useBlockquote) "<blockquote>$it</blockquote>" else it }
@@ -147,11 +147,11 @@ class ShareReceiverViewModel @Inject constructor(
     }
 
     private suspend fun addBookmark(urlPreview: UrlPreview, skipEdit: Boolean) {
-        val (finalUrl: String, title: String, description: String?) = urlPreview
+        val (url: String, title: String, description: String?) = urlPreview
 
         addPost(
             params = Post(
-                url = finalUrl,
+                url = url,
                 title = title,
                 description = description
                     ?.let { if (userRepository.useBlockquote) "<blockquote>$it</blockquote>" else it }

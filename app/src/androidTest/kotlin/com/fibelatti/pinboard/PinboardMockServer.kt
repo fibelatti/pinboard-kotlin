@@ -15,7 +15,7 @@ object PinboardMockServer {
 
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val requestPath = request.url.toString()
-                val handler = handlers.firstOrNull { (path, _) -> requestPath.contains(path) }?.handler
+                val handler = handlers.firstOrNull { requestPath.contains(it.route) }?.handler
 
                 return handler?.invoke(request) ?: MockResponse(code = 404)
             }

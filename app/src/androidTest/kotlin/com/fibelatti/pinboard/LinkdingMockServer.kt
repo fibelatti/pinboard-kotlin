@@ -17,8 +17,8 @@ object LinkdingMockServer {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val requestPath = request.url.toString()
                 val requestMethod = request.method
-                val handler = handlers.firstOrNull { (path, method, _) ->
-                    requestPath.contains(path) && requestMethod == method
+                val handler = handlers.firstOrNull { (route, method) ->
+                    requestPath.contains(route) && requestMethod == method
                 }?.handler
 
                 return handler?.invoke(request) ?: MockResponse(code = 404)
