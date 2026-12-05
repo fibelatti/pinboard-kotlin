@@ -32,7 +32,6 @@ import com.fibelatti.ui.components.AppSheetState
 import com.fibelatti.ui.foundation.Shapes
 import com.fibelatti.ui.preview.PreviewAll
 import com.fibelatti.ui.theme.ExtendedTheme
-import kotlinx.coroutines.delay
 
 @Composable
 fun RenameTagBottomSheet(
@@ -82,8 +81,6 @@ private fun RenameTagScreen(
             val focusRequester = remember { FocusRequester() }
 
             LaunchedEffect(Unit) {
-                // Compose bug: without this delay the cursor won't appear
-                delay(timeMillis = 100)
                 focusRequester.requestFocus()
             }
 

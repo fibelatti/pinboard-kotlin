@@ -27,8 +27,11 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyItemScope
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -262,6 +265,10 @@ private fun TagListSortingControls(
         var selectedSortingIndex by rememberSaveable { mutableIntStateOf(0) }
         var showFilter by rememberSaveable { mutableStateOf(false) }
         val focusManager = LocalFocusManager.current
+        val searchInputState = rememberTextFieldState(
+            initialText = searchInput,
+            onTextChanged = { text -> onSearchInputChange(text.toString()) },
+        )
 
         Row(
             modifier = Modifier
@@ -282,6 +289,8 @@ private fun TagListSortingControls(
                         showFilter = sorting == TagList.Sorting.Search
 
                         onSortOptionClick(sorting)
+                        // Changing the sorting resets the search query
+                        searchInputState.clearText()
 
                         if (!showFilter) {
                             onSearchInputChange("")
@@ -304,17 +313,15 @@ private fun TagListSortingControls(
             exit = fadeOut() + shrinkVertically(),
         ) {
             OutlinedTextField(
-                value = searchInput,
-                onValueChange = onSearchInputChange,
+                state = searchInputState,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 8.dp, horizontal = 16.dp)
                     .onFocusChanged { onSearchInputFocusChange(it.hasFocus) },
                 label = { Text(text = stringResource(id = R.string.tag_filter_hint)) },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions { focusManager.clearFocus() },
-                singleLine = true,
-                maxLines = 1,
+                onKeyboardAction = KeyboardActionHandler { focusManager.clearFocus() },
+                lineLimits = TextFieldLineLimits.SingleLine,
                 shape = Shapes.StandaloneShape,
             )
         }

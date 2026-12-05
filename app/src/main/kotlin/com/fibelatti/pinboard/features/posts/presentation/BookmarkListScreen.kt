@@ -29,8 +29,10 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyListDefaults
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
@@ -153,6 +155,7 @@ fun BookmarkListScreen(
     postDetailViewModel: PostDetailViewModel = hiltViewModel(),
     userPreferencesViewModel: UserPreferencesViewModel = hiltViewModel(),
     listState: LazyListState = rememberLazyListState(),
+    cacheWindow: LazyLayoutCacheWindow = LazyListDefaults.cacheWindow(listState),
 ) {
     Surface(
         modifier = modifier,
@@ -252,6 +255,7 @@ fun BookmarkListScreen(
             showPostDescription = postListContent.showDescription,
             sidePanelVisible = appState.sidePanelVisible,
             listState = listState,
+            cacheWindow = cacheWindow,
         )
 
         BookmarkQuickActionsBottomSheet(
@@ -428,6 +432,7 @@ fun BookmarkListScreen(
     sidePanelVisible: Boolean,
     modifier: Modifier = Modifier,
     listState: LazyListState = rememberLazyListState(),
+    cacheWindow: LazyLayoutCacheWindow = LazyListDefaults.cacheWindow(listState),
 ) {
     Column(
         modifier = modifier.fillMaxSize(),
@@ -491,6 +496,7 @@ fun BookmarkListScreen(
             PullRefreshLayout(
                 onPullToRefresh = onPullToRefresh,
                 listState = listState,
+                cacheWindow = cacheWindow,
                 contentPadding = listWindowInsets.asPaddingValues(),
             ) {
                 items(posts.list, key = { it.id }) { post ->

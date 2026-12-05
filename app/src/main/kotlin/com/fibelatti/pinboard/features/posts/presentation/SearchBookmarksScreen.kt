@@ -34,7 +34,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -83,7 +82,6 @@ import com.fibelatti.ui.components.rememberAppSheetState
 import com.fibelatti.ui.foundation.Shapes
 import com.fibelatti.ui.preview.PreviewAll
 import com.fibelatti.ui.theme.ExtendedTheme
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
@@ -202,15 +200,12 @@ private fun SearchBookmarksScreen(
         header = {
             val keyboardController = LocalSoftwareKeyboardController.current
             val focusRequester = remember { FocusRequester() }
-            val searchTermFieldState = rememberTextFieldState(initialText = searchParameters.term)
-
-            SideEffect(searchTermFieldState.text) {
-                onSearchTermChange(searchTermFieldState.text.toString())
-            }
+            val searchTermFieldState = rememberTextFieldState(
+                initialText = searchParameters.term,
+                onTextChanged = { text -> onSearchTermChange(text.toString()) },
+            )
 
             LaunchedEffect(Unit) {
-                // Compose bug: without this delay the cursor won't appear
-                delay(timeMillis = 100)
                 focusRequester.requestFocus()
             }
 

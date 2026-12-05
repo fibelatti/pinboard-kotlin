@@ -1,6 +1,5 @@
 package com.fibelatti.ui.foundation
 
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imeAnimationTarget
@@ -12,7 +11,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 
 @Composable
-@OptIn(ExperimentalLayoutApi::class)
 public fun rememberKeyboardState(): State<KeyboardState> {
     val density: Density = LocalDensity.current
     val imeInsets: WindowInsets = WindowInsets.ime

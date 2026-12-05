@@ -24,7 +24,7 @@ import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.byValue
-import androidx.compose.foundation.text.input.maxLength
+import androidx.compose.foundation.text.input.maxLengthReject
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
@@ -89,7 +89,6 @@ import com.fibelatti.ui.foundation.rememberKeyboardState
 import com.fibelatti.ui.preview.PreviewAll
 import com.fibelatti.ui.theme.ExtendedTheme
 import kotlin.math.roundToInt
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
@@ -524,8 +523,6 @@ private fun BookmarkBasicDetails(
 
         LaunchedEffect(Unit) {
             if (isUrlInputEnabled) {
-                // Compose bug: without this delay the cursor won't appear
-                delay(timeMillis = 100)
                 focusRequester.requestFocus()
             }
         }
@@ -577,7 +574,7 @@ private fun BookmarkBasicDetails(
                 }
             },
             isError = titleError.isNotEmpty(),
-            inputTransformation = InputTransformation.maxLength(AppConfig.PinboardApiMaxLength.TEXT_TYPE.value),
+            inputTransformation = InputTransformation.maxLengthReject(AppConfig.PinboardApiMaxLength.TEXT_TYPE.value),
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.Sentences,
                 imeAction = ImeAction.Next,

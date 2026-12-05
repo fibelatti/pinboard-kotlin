@@ -12,7 +12,6 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -428,7 +427,6 @@ private fun MainContent(
 }
 
 @Composable
-@OptIn(ExperimentalFoundationApi::class)
 private fun MainPanelContent(
     content: Content,
     sidePanelVisible: Boolean,
@@ -440,7 +438,7 @@ private fun MainPanelContent(
     val postListContent: PostListContent? = remember(content) { content.find() }
 
     val dpCacheWindow = LazyLayoutCacheWindow(aheadFraction = .5f, behindFraction = .5f)
-    val bookmarkListState: LazyListState = rememberLazyListState(cacheWindow = dpCacheWindow)
+    val bookmarkListState: LazyListState = rememberLazyListState()
 
     LaunchedEffect(
         postListContent?.category,
@@ -460,7 +458,7 @@ private fun MainPanelContent(
     ) { targetState ->
         when (targetState) {
             LoginContent::class -> AuthScreen()
-            PostListContent::class -> BookmarkListScreen(listState = bookmarkListState)
+            PostListContent::class -> BookmarkListScreen(listState = bookmarkListState, cacheWindow = dpCacheWindow)
             PostDetailContent::class -> BookmarkDetailsScreen()
             SearchContent::class -> SearchBookmarksScreen()
             AddPostContent::class -> EditBookmarkScreen()
