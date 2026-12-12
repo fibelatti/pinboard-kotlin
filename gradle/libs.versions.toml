@@ -12,7 +12,7 @@ activity = "1.13.0"
 lifecycle = "2.11.1"
 okhttp = "5.5.1"
 room = "2.8.5"
-coil = "3.6.3"
+coil = "3.7.0"
 spotless = "8.12.0"
 aboutLibraries = "15.3.0"
 
