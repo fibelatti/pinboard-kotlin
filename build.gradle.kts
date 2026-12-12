@@ -1,22 +1,4 @@
 plugins {
-    alias(libs.plugins.android.application) apply false
-    alias(libs.plugins.android.library) apply false
-    alias(libs.plugins.kotlin.multiplatform) apply false
-    alias(libs.plugins.kotlin.serialization) apply false
-    alias(libs.plugins.compose.compiler) apply false
-    alias(libs.plugins.ksp) apply false
-    alias(libs.plugins.hilt) apply false
-    alias(libs.plugins.spotless) apply false
-    alias(libs.plugins.cache.fix) apply false
-    alias(libs.plugins.about.libraries) apply false
-    alias(libs.plugins.licensee) apply false
-
-    alias(libs.plugins.fibelatti.android.application) apply false
-    alias(libs.plugins.fibelatti.android.library) apply false
-    alias(libs.plugins.fibelatti.android.base) apply false
-    alias(libs.plugins.fibelatti.android.compose) apply false
-    alias(libs.plugins.fibelatti.kotlin.library) apply false
-    alias(libs.plugins.fibelatti.manifest.permission.validation) apply false
     alias(libs.plugins.fibelatti.spotless)
 }
 
