@@ -14,6 +14,7 @@ java {
 kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.JVM_21
+        allWarningsAsErrors = true
         freeCompilerArgs.set(listOf("-Xcontext-parameters"))
     }
 }

@@ -71,6 +71,7 @@ internal fun Project.configureKotlinCompilerOptions() {
     tasks.withType<KotlinCompile>().configureEach {
         compilerOptions {
             jvmTarget.set(JvmTarget.fromTarget(javaVersion.toString()))
+            allWarningsAsErrors.set(true)
         }
     }
 }
