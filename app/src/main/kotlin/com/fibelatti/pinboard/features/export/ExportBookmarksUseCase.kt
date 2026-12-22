@@ -17,7 +17,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.format.DateTimeFormat
 import kotlinx.datetime.format.char
 import kotlinx.datetime.toLocalDateTime
@@ -91,7 +91,7 @@ class ExportBookmarksUseCase @Inject constructor(
         Timber.d("Creating export file...")
 
         val timestamp: String = fileNameFormat.format(
-            Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()),
+            Clock.System.now().toLocalDateTime(TimeZoneContext.System.currentTimeZone()),
         )
         val file: File = File("$parentDir/bookmarks_$timestamp.html").apply {
             if (exists()) delete()

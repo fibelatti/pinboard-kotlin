@@ -7,7 +7,7 @@ coroutines = "1.11.0"
 hilt = "2.61"
 hiltExtensions = "1.4.0"
 kotlin = "2.5.0"
-ktor = "3.6.2"
+ktor = "3.6.3"
 activity = "1.13.0"
 lifecycle = "2.11.1"
 okhttp = "5.5.1"
@@ -20,7 +20,7 @@ aboutLibraries = "15.3.0"
 kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin" }
 kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }
 kotlin-serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.13.0" }
-kotlin-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version = "0.8.0" }
+kotlin-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version = "0.9.0" }
 kotlin-html = { module = "org.jetbrains.kotlinx:kotlinx-html", version = "0.12.0" }
 
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }

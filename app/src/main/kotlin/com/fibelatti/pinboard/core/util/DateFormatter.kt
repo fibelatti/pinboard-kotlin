@@ -6,6 +6,7 @@ import javax.inject.Inject
 import kotlin.time.Clock
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.format.DateTimeFormat
 import kotlinx.datetime.format.FormatStringsInDatetimeFormats
 import kotlinx.datetime.format.Padding
@@ -40,7 +41,7 @@ class DateFormatter @Inject constructor(
 
             val parsed: LocalDateTime = dateTimeFormat.parse(input)
                 .toInstant(TimeZone.UTC)
-                .toLocalDateTime(TimeZone.currentSystemDefault())
+                .toLocalDateTime(TimeZoneContext.System.currentTimeZone())
 
             return getLocalDateTimeFormat(preferredDateFormat).format(parsed)
         } catch (_: Exception) {
