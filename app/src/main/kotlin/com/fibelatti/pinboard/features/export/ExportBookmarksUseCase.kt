@@ -43,6 +43,7 @@ class ExportBookmarksUseCase @Inject constructor(
     private val bookmarksDao: BookmarksDao,
     private val bookmarksMapper: BookmarkLocalMapper,
     private val dateFormatter: DateFormatter,
+    private val timeZoneContext: TimeZoneContext,
 ) : UseCaseWithParams<AppMode, File?> {
 
     private val parentDir: File = context.cacheDir
@@ -91,7 +92,7 @@ class ExportBookmarksUseCase @Inject constructor(
         Timber.d("Creating export file...")
 
         val timestamp: String = fileNameFormat.format(
-            Clock.System.now().toLocalDateTime(TimeZoneContext.System.currentTimeZone()),
+            Clock.System.now().toLocalDateTime(timeZoneContext.currentTimeZone()),
         )
         val file: File = File("$parentDir/bookmarks_$timestamp.html").apply {
             if (exists()) delete()

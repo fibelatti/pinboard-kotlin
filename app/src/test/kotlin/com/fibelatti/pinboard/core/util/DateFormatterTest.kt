@@ -3,39 +3,19 @@ package com.fibelatti.pinboard.core.util
 import com.fibelatti.pinboard.core.android.PreferredDateFormat
 import com.fibelatti.pinboard.features.user.domain.UserRepository
 import com.google.common.truth.Truth.assertThat
-import io.mockk.clearAllMocks
 import io.mockk.every
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkAll
-import kotlinx.datetime.TimeZone
-import org.junit.jupiter.api.AfterAll
-import org.junit.jupiter.api.BeforeAll
-import org.junit.jupiter.api.BeforeEach
+import kotlinx.datetime.TimeZoneContext
 import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.TestInstance
 
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 internal class DateFormatterTest {
 
     private val testUserRepository = mockk<UserRepository>()
-    private val dateFormatter = DateFormatter(testUserRepository)
-
-    @BeforeAll
-    fun setupAll() {
-        mockkObject(TimeZone)
-    }
-
-    @BeforeEach
-    fun setup() {
-        clearAllMocks()
-        every { TimeZone.currentSystemDefault() } returns TimeZone.UTC
-    }
-
-    @AfterAll
-    fun tearDownAll() {
-        unmockkAll()
-    }
+    private val fakeTimeZoneContext = FakeTimeZoneContext()
+    private val dateFormatter = DateFormatter(
+        userRepository = testUserRepository,
+        timeZoneContext = fakeTimeZoneContext,
+    )
 
     @Test
     fun `WHEN dataFormatToDisplayFormat is called AND preferred date format is DayMonthYearWithTime THEN it is correctly returned`() {
@@ -84,6 +64,15 @@ internal class DateFormatterTest {
 
         assertThat(dateFormatter.dataFormatToDisplayFormat("1991-08-20 11:00:00"))
             .isEqualTo("08/20/91, 11:00")
+    }
+
+    @Test
+    fun `WHEN dataFormatToDisplayFormat is called THEN the date is converted to the current time zone`() {
+        fakeTimeZoneContext.timeZone = TimeZoneContext.System.get("America/New_York")
+        every { testUserRepository.preferredDateFormat } returns PreferredDateFormat.DayMonthYearWithTime()
+
+        assertThat(dateFormatter.dataFormatToDisplayFormat("2024-10-21T02:00:00Z"))
+            .isEqualTo("20/10/24, 22:00")
     }
 
     @Test

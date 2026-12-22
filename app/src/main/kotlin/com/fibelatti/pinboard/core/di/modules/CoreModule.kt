@@ -11,6 +11,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.datetime.TimeZoneContext
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -42,4 +43,7 @@ object CoreModule {
 
     @Provides
     fun sharingStarted(): SharingStarted = SharingStarted.Eagerly
+
+    @Provides
+    fun timeZoneContext(): TimeZoneContext = TimeZoneContext.System
 }

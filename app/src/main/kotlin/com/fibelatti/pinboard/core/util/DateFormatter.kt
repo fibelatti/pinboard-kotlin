@@ -18,6 +18,7 @@ import kotlinx.datetime.toLocalDateTime
 @OptIn(FormatStringsInDatetimeFormats::class)
 class DateFormatter @Inject constructor(
     private val userRepository: UserRepository,
+    private val timeZoneContext: TimeZoneContext,
 ) {
 
     /**
@@ -41,7 +42,7 @@ class DateFormatter @Inject constructor(
 
             val parsed: LocalDateTime = dateTimeFormat.parse(input)
                 .toInstant(TimeZone.UTC)
-                .toLocalDateTime(TimeZoneContext.System.currentTimeZone())
+                .toLocalDateTime(timeZoneContext.currentTimeZone())
 
             return getLocalDateTimeFormat(preferredDateFormat).format(parsed)
         } catch (_: Exception) {
