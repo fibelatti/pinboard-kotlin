@@ -55,6 +55,7 @@ fun SettingSlider(
     shape: Shape = Shapes.StandaloneShape,
 ) {
     val localHapticFeedback: HapticFeedback = LocalHapticFeedback.current
+    val interactionSource: MutableInteractionSource = remember { MutableInteractionSource() }
 
     val sliderState: SliderState = remember(valueRange) {
         SliderState(
@@ -113,7 +114,8 @@ fun SettingSlider(
                             activeTickColor = Color.Transparent,
                             inactiveTickColor = Color.Transparent,
                         ),
-                        thumb = { SliderSmallThumb() },
+                        interactionSource = interactionSource,
+                        thumb = { SliderSmallThumb(interactionSource = interactionSource) },
                     )
 
                     Box(
@@ -150,8 +152,8 @@ fun SettingSlider(
 
 @Composable
 private fun SliderSmallThumb(
+    interactionSource: MutableInteractionSource,
     modifier: Modifier = Modifier,
-    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     colors: SliderColors = SliderDefaults.colors(),
     enabled: Boolean = true,
     thumbSize: DpSize = DpSize(width = 4.dp, 22.dp),
