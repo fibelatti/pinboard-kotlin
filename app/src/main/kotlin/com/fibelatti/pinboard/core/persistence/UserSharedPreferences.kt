@@ -60,6 +60,8 @@ const val KEY_SHOW_DESCRIPTION_IN_LISTS = "SHOW_DESCRIPTION_IN_LISTS"
 @VisibleForTesting
 const val KEY_DESCRIPTION_LINES_IN_LISTS = "DESCRIPTION_LINES_IN_LISTS"
 
+private const val DEFAULT_DESCRIPTION_LINES = 5
+
 @VisibleForTesting
 const val KEY_DEFAULT_PRIVATE = "DEFAULT_PRIVATE"
 
@@ -205,7 +207,8 @@ class UserSharedPreferences @Inject constructor(private val sharedPreferences: S
 
     var descriptionLinesInLists: Int
         get() {
-            val fallback = if (sharedPreferences.get(KEY_SHOW_DESCRIPTION_IN_LISTS, true)) 5 else 0
+            val showDescription = sharedPreferences.get(KEY_SHOW_DESCRIPTION_IN_LISTS, true)
+            val fallback = if (showDescription) DEFAULT_DESCRIPTION_LINES else 0
 
             return sharedPreferences.get(KEY_DESCRIPTION_LINES_IN_LISTS, fallback)
         }
