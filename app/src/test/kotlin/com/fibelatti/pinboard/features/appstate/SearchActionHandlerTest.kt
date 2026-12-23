@@ -345,7 +345,7 @@ internal class SearchActionHandlerTest {
             val mockPreviousContent = PostListContent(
                 category = All,
                 posts = null,
-                showDescription = false,
+                descriptionLines = 0,
                 sortType = mockSortType,
                 searchParameters = SearchParameters(),
                 shouldLoad = ShouldLoadFirstPage,
@@ -363,7 +363,7 @@ internal class SearchActionHandlerTest {
                 PostListContent(
                     category = All,
                     posts = null,
-                    showDescription = false,
+                    descriptionLines = 0,
                     sortType = mockSortType,
                     searchParameters = SearchParameters(term = SAMPLE_URL_VALID, tags = listOf(SAMPLE_TAG_1)),
                     shouldLoad = ShouldLoadFirstPage,
@@ -378,7 +378,7 @@ internal class SearchActionHandlerTest {
                 val mockPreviousContent = PostListContent(
                     category = mockk(),
                     posts = null,
-                    showDescription = false,
+                    descriptionLines = 0,
                     sortType = mockSortType,
                     searchParameters = SearchParameters(),
                     shouldLoad = ShouldLoadFirstPage,
@@ -396,7 +396,7 @@ internal class SearchActionHandlerTest {
                     PostListContent(
                         category = All,
                         posts = null,
-                        showDescription = false,
+                        descriptionLines = 0,
                         sortType = mockSortType,
                         searchParameters = SearchParameters(term = SAMPLE_URL_VALID, tags = listOf(SAMPLE_TAG_1)),
                         shouldLoad = ShouldLoadFirstPage,
@@ -426,7 +426,7 @@ internal class SearchActionHandlerTest {
             val initialContent = PostListContent(
                 category = All,
                 posts = null,
-                showDescription = false,
+                descriptionLines = 0,
                 sortType = mockSortType,
                 searchParameters = SearchParameters(term = SAMPLE_URL_VALID, tags = listOf(SAMPLE_TAG_1)),
                 shouldLoad = Loaded,
@@ -440,7 +440,7 @@ internal class SearchActionHandlerTest {
                 PostListContent(
                     category = All,
                     posts = null,
-                    showDescription = false,
+                    descriptionLines = 0,
                     sortType = mockSortType,
                     searchParameters = SearchParameters(),
                     shouldLoad = ShouldLoadFirstPage,
@@ -456,7 +456,7 @@ internal class SearchActionHandlerTest {
                 previousContent = PostListContent(
                     category = All,
                     posts = null,
-                    showDescription = false,
+                    descriptionLines = 0,
                     sortType = mockSortType,
                     searchParameters = SearchParameters(term = SAMPLE_URL_VALID, tags = listOf(SAMPLE_TAG_1)),
                     shouldLoad = Loaded,
@@ -472,7 +472,7 @@ internal class SearchActionHandlerTest {
                     previousContent = PostListContent(
                         category = All,
                         posts = null,
-                        showDescription = false,
+                        descriptionLines = 0,
                         sortType = mockSortType,
                         searchParameters = SearchParameters(),
                         shouldLoad = ShouldLoadFirstPage,
@@ -487,7 +487,7 @@ internal class SearchActionHandlerTest {
             val previousContent = PostListContent(
                 category = All,
                 posts = null,
-                showDescription = false,
+                descriptionLines = 0,
                 sortType = mockSortType,
                 searchParameters = SearchParameters(term = SAMPLE_URL_VALID, tags = listOf(SAMPLE_TAG_1)),
                 shouldLoad = Loaded,
@@ -507,7 +507,7 @@ internal class SearchActionHandlerTest {
                 PostListContent(
                     category = All,
                     posts = null,
-                    showDescription = false,
+                    descriptionLines = 0,
                     sortType = mockSortType,
                     searchParameters = SearchParameters(),
                     shouldLoad = ShouldLoadFirstPage,
@@ -537,7 +537,7 @@ internal class SearchActionHandlerTest {
             val previousContent = PostListContent(
                 category = All,
                 posts = null,
-                showDescription = false,
+                descriptionLines = 0,
                 sortType = mockSortType,
                 searchParameters = SearchParameters(),
                 shouldLoad = ShouldLoadFirstPage,
@@ -566,7 +566,7 @@ internal class SearchActionHandlerTest {
                 PostListContent(
                     category = All,
                     posts = null,
-                    showDescription = false,
+                    descriptionLines = 0,
                     sortType = mockSortType,
                     searchParameters = SearchParameters(
                         term = SAMPLE_URL_VALID,

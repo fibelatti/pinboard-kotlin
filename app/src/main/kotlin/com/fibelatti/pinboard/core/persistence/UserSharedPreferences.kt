@@ -51,8 +51,14 @@ const val KEY_AUTO_FILL_DESCRIPTION = "AUTO_FILL_DESCRIPTION"
 @VisibleForTesting
 const val KEY_USE_BLOCKQUOTE = "USE_BLOCKQUOTE"
 
+/**
+ * Superseded by [KEY_DESCRIPTION_LINES_IN_LISTS]. Only read, to derive the initial number of lines.
+ */
 @VisibleForTesting
 const val KEY_SHOW_DESCRIPTION_IN_LISTS = "SHOW_DESCRIPTION_IN_LISTS"
+
+@VisibleForTesting
+const val KEY_DESCRIPTION_LINES_IN_LISTS = "DESCRIPTION_LINES_IN_LISTS"
 
 @VisibleForTesting
 const val KEY_DEFAULT_PRIVATE = "DEFAULT_PRIVATE"
@@ -197,9 +203,13 @@ class UserSharedPreferences @Inject constructor(private val sharedPreferences: S
         get() = sharedPreferences.get(KEY_USE_BLOCKQUOTE, false)
         set(value) = sharedPreferences.put(KEY_USE_BLOCKQUOTE, value)
 
-    var showDescriptionInLists: Boolean
-        get() = sharedPreferences.get(KEY_SHOW_DESCRIPTION_IN_LISTS, true)
-        set(value) = sharedPreferences.put(KEY_SHOW_DESCRIPTION_IN_LISTS, value)
+    var descriptionLinesInLists: Int
+        get() {
+            val fallback = if (sharedPreferences.get(KEY_SHOW_DESCRIPTION_IN_LISTS, true)) 5 else 0
+
+            return sharedPreferences.get(KEY_DESCRIPTION_LINES_IN_LISTS, fallback)
+        }
+        set(value) = sharedPreferences.put(KEY_DESCRIPTION_LINES_IN_LISTS, value)
 
     /**
      * Returns the user preferred setting only if true, otherwise return null to respect the preferences

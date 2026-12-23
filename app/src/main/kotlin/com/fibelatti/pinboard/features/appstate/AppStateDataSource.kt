@@ -165,7 +165,7 @@ class AppStateDataSource @Inject constructor(
     private fun getInitialPostListContent(): Content = PostListContent(
         category = All,
         posts = null,
-        showDescription = userRepository.showDescriptionInLists,
+        descriptionLines = userRepository.descriptionLinesInLists,
         sortType = getPreferredSortType(),
         searchParameters = SearchParameters(),
         shouldLoad = ShouldLoadFirstPage,

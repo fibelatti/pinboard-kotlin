@@ -355,7 +355,11 @@
     <string name="user_preferences_use_blockquote">Blockzitat verwenden</string>
     <string name="user_preferences_use_blockquote_description">Die Beschreibung in ein Blockzitat-Tag einschließen</string>
     <string name="user_preferences_description_visible_in_lists">Beschreibung in Listen anzeigen</string>
-    <string name="user_preferences_description_visible_in_lists_description">Die ersten 5 Zeilen der Beschreibung beim Durchsuchen von Lesezeichen anzeigen</string>
+    <string name="user_preferences_description_visible_in_lists_description">Die ausgewählte Anzahl an Zeilen der Beschreibung beim Durchsuchen von Lesezeichen anzeigen</string>
+    <plurals name="user_preferences_description_lines">
+        <item quantity="one">%d Zeile</item>
+        <item quantity="other">%d Zeilen</item>
+    </plurals>
     <string name="user_preferences_alphabetize_tags">Tags alphabetisch sortieren</string>
     <string name="user_preferences_alphabetize_tags_description">Wenn aktiviert, werden Tags unter Ihren Lesezeichen in alphabetischer Reihenfolge angezeigt; andernfalls erscheinen sie in der Reihenfolge, in der Sie sie eingegeben haben. Dies ändert nicht die Reihenfolge, in der sie gespeichert werden.</string>
     <string name="user_preferences_default_private_label">Standardmäßig privat</string>

@@ -360,7 +360,11 @@
     <string name="user_preferences_use_blockquote">Use blockquote</string>
     <string name="user_preferences_use_blockquote_description">Wrap the description in a blockquote tag</string>
     <string name="user_preferences_description_visible_in_lists">Show description in lists</string>
-    <string name="user_preferences_description_visible_in_lists_description">Show the first 5 lines of the description when browsing bookmarks</string>
+    <string name="user_preferences_description_visible_in_lists_description">Show the selected number of lines of the description when browsing bookmarks</string>
+    <plurals name="user_preferences_description_lines">
+        <item quantity="one">%d line</item>
+        <item quantity="other">%d lines</item>
+    </plurals>
     <string name="user_preferences_alphabetize_tags">Alphabetize tags</string>
     <string name="user_preferences_alphabetize_tags_description">When enabled, tags are shown under your bookmarks in alphabetical order; otherwise, they appear in the order you entered them. This does not change the order in which they are saved.</string>
     <string name="user_preferences_default_private_label">Private by default</string>

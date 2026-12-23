@@ -35,7 +35,7 @@ internal class NavigationMenuItemTest {
     private val postListContent = PostListContent(
         category = Recent,
         posts = null,
-        showDescription = false,
+        descriptionLines = 0,
         sortType = mockk(),
         searchParameters = SearchParameters(),
         shouldLoad = ShouldLoadFirstPage,

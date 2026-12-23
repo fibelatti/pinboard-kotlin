@@ -5,6 +5,7 @@ import com.fibelatti.core.android.extension.get
 import com.fibelatti.core.test.MockSharedPreferencesEditor
 import com.fibelatti.pinboard.MockDataProvider.SAMPLE_DATE_TIME
 import com.fibelatti.pinboard.randomBoolean
+import com.fibelatti.pinboard.randomInt
 import com.fibelatti.pinboard.randomString
 import com.google.common.truth.Truth.assertThat
 import io.mockk.every
@@ -12,6 +13,8 @@ import io.mockk.mockk
 import io.mockk.spyk
 import io.mockk.verify
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.CsvSource
 
 internal class UserSharedPreferencesTest {
 
@@ -500,23 +503,38 @@ internal class UserSharedPreferencesTest {
     }
 
     @Test
-    fun `WHEN getDescriptionVisibleInList is called THEN its value is returned`() {
+    fun `GIVEN KEY_DESCRIPTION_LINES_IN_LISTS has value WHEN descriptionLinesInLists is called THEN value is returned`() {
         // GIVEN
-        val value = randomBoolean()
-        every { mockSharedPreferences.get(KEY_SHOW_DESCRIPTION_IN_LISTS, true) } returns value
+        val value = randomInt()
+        every { mockSharedPreferences.get(KEY_SHOW_DESCRIPTION_IN_LISTS, true) } returns false
+        every { mockSharedPreferences.get(KEY_DESCRIPTION_LINES_IN_LISTS, 0) } returns value
 
         // THEN
-        assertThat(userSharedPreferences.showDescriptionInLists).isEqualTo(value)
+        assertThat(userSharedPreferences.descriptionLinesInLists).isEqualTo(value)
+    }
+
+    @ParameterizedTest
+    @CsvSource("true, 5", "false, 0")
+    fun `GIVEN KEY_DESCRIPTION_LINES_IN_LISTS has no value WHEN descriptionLinesInLists is called THEN KEY_SHOW_DESCRIPTION_IN_LISTS is used`(
+        showDescription: Boolean,
+        expected: Int,
+    ) {
+        // GIVEN
+        every { mockSharedPreferences.get(KEY_SHOW_DESCRIPTION_IN_LISTS, true) } returns showDescription
+        every { mockSharedPreferences.getInt(KEY_DESCRIPTION_LINES_IN_LISTS, any()) } answers { secondArg() }
+
+        // THEN
+        assertThat(userSharedPreferences.descriptionLinesInLists).isEqualTo(expected)
     }
 
     @Test
-    fun `WHEN setEditAfterSharing is called THEN KEY_DESCRIPTION_VISIBLE_LIST is set`() {
+    fun `WHEN descriptionLinesInLists is set THEN KEY_DESCRIPTION_LINES_IN_LISTS is set`() {
         // WHEN
-        val value = randomBoolean()
-        userSharedPreferences.showDescriptionInLists = value
+        val value = randomInt()
+        userSharedPreferences.descriptionLinesInLists = value
 
         // THEN
-        verify { mockEditor.putBoolean(KEY_SHOW_DESCRIPTION_IN_LISTS, value) }
+        verify { mockEditor.putInt(KEY_DESCRIPTION_LINES_IN_LISTS, value) }
     }
 
     @Test

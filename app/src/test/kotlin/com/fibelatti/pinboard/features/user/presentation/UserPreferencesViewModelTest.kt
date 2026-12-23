@@ -17,6 +17,7 @@ import com.fibelatti.pinboard.features.tags.domain.TagManagerState
 import com.fibelatti.pinboard.features.user.domain.UserPreferences
 import com.fibelatti.pinboard.features.user.domain.UserRepository
 import com.fibelatti.pinboard.randomBoolean
+import com.fibelatti.pinboard.randomInt
 import com.google.common.truth.Truth.assertThat
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -256,15 +257,15 @@ internal class UserPreferencesViewModelTest : BaseViewModelTest() {
     }
 
     @Test
-    fun `WHEN saveShowDescriptionInLists is called THEN repository is updated`() {
+    fun `WHEN saveDescriptionLinesInLists is called THEN repository is updated`() {
         // GIVEN
-        val value = randomBoolean()
+        val value = randomInt()
 
         // WHEN
-        userPreferencesViewModel.saveShowDescriptionInLists(value)
+        userPreferencesViewModel.saveDescriptionLinesInLists(value)
 
         // THEN
-        verify { mockUserRepository.showDescriptionInLists = value }
+        verify { mockUserRepository.descriptionLinesInLists = value }
     }
 
     @Test

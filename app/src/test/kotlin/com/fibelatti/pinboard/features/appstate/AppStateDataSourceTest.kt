@@ -67,7 +67,7 @@ internal class AppStateDataSourceTest {
 
     private val mockUserRepository = mockk<UserRepository> {
         every { userCredentials } returns MutableStateFlow(mockUserCredentials)
-        every { showDescriptionInLists } returns false
+        every { descriptionLinesInLists } returns 0
         every { useSplitNav } returns true
         coJustRun { clearAuthToken(appMode = any()) }
     }

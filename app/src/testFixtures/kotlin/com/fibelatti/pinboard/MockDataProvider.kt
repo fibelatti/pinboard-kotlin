@@ -85,7 +85,7 @@ object MockDataProvider {
     ): PostListContent = PostListContent(
         category = category,
         posts = null,
-        showDescription = false,
+        descriptionLines = 0,
         sortType = sortType,
         searchParameters = searchParameters,
         shouldLoad = shouldLoad,

@@ -148,7 +148,7 @@ internal class PostListViewModelTest : BaseViewModelTest() {
             val contentToLoad = PostListContent(
                 category = mockk(),
                 posts = null,
-                showDescription = false,
+                descriptionLines = 0,
                 sortType = mockk(),
                 searchParameters = mockk(),
                 shouldLoad = Loaded,

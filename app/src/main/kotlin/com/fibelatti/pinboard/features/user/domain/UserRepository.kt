@@ -52,7 +52,7 @@ interface UserRepository {
 
     var useBlockquote: Boolean
 
-    var showDescriptionInLists: Boolean
+    var descriptionLinesInLists: Int
 
     var defaultPrivate: Boolean?
 

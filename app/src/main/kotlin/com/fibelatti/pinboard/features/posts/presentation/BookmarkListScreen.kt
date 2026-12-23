@@ -252,7 +252,7 @@ fun BookmarkListScreen(
             onTagClick = { post -> mainViewModel.runAction(PostsForTag(post)) },
             onPrivateClick = { mainViewModel.runAction(Private) },
             onReadLaterClick = { mainViewModel.runAction(Unread) },
-            showPostDescription = postListContent.showDescription,
+            descriptionLines = postListContent.descriptionLines,
             sidePanelVisible = appState.sidePanelVisible,
             listState = listState,
             cacheWindow = cacheWindow,
@@ -428,7 +428,7 @@ fun BookmarkListScreen(
     onTagClick: (Tag) -> Unit,
     onPrivateClick: () -> Unit,
     onReadLaterClick: () -> Unit,
-    showPostDescription: Boolean,
+    descriptionLines: Int,
     sidePanelVisible: Boolean,
     modifier: Modifier = Modifier,
     listState: LazyListState = rememberLazyListState(),
@@ -507,7 +507,7 @@ fun BookmarkListScreen(
                         alphabetizeTags = posts.alphabetizeTags,
                         onPostClick = onPostClick,
                         onPostLongClick = onPostLongClick,
-                        showDescription = showPostDescription,
+                        descriptionLines = descriptionLines,
                         onTagClick = onTagClick,
                         onPrivateClick = onPrivateClick,
                         onReadLaterClick = onReadLaterClick,
@@ -600,7 +600,7 @@ private fun BookmarkItem(
     alphabetizeTags: Boolean,
     onPostClick: (Post) -> Unit,
     onPostLongClick: (Post) -> Unit,
-    showDescription: Boolean,
+    descriptionLines: Int,
     onTagClick: (Tag) -> Unit,
     onPrivateClick: () -> Unit,
     onReadLaterClick: () -> Unit,
@@ -680,19 +680,19 @@ private fun BookmarkItem(
                     )
                 }
 
-                if (showDescription && post.displayDescription.isNotBlank()) {
+                if (descriptionLines > 0 && post.displayDescription.isNotBlank()) {
                     TextWithBlockquote(
                         text = post.displayDescription,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 8.dp),
                         textColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 5,
+                        maxLines = descriptionLines,
                         clickableLinks = false,
                     )
                 }
 
-                if (AppMode.LINKDING == appMode && !post.notes.isNullOrBlank()) {
+                if (descriptionLines > 0 && AppMode.LINKDING == appMode && !post.notes.isNullOrBlank()) {
                     HorizontalDivider(
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.padding(top = 4.dp),
@@ -704,7 +704,7 @@ private fun BookmarkItem(
                             .fillMaxWidth()
                             .padding(top = 4.dp),
                         textColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 5,
+                        maxLines = descriptionLines,
                         clickableLinks = false,
                     )
                 }
@@ -1052,7 +1052,7 @@ private fun BookmarkListScreenPreview(
             onTagClick = {},
             onPrivateClick = {},
             onReadLaterClick = {},
-            showPostDescription = true,
+            descriptionLines = 5,
             sidePanelVisible = false,
         )
     }
@@ -1094,7 +1094,7 @@ private fun BookmarkItemPreview(
                 alphabetizeTags = true,
                 onPostClick = {},
                 onPostLongClick = {},
-                showDescription = true,
+                descriptionLines = 5,
                 onTagClick = {},
                 onPrivateClick = {},
                 onReadLaterClick = {},

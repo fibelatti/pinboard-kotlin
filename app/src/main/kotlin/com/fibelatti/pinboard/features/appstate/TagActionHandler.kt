@@ -49,7 +49,7 @@ class TagActionHandler @Inject constructor(
                 category = All,
                 // Use the current posts for a smoother transition until the tagged posts are loaded
                 posts = postListContent?.posts,
-                showDescription = userRepository.showDescriptionInLists,
+                descriptionLines = userRepository.descriptionLinesInLists,
                 sortType = getPreferredSortType(),
                 searchParameters = SearchParameters(tags = listOf(action.tag)),
                 shouldLoad = ShouldLoadFirstPage,

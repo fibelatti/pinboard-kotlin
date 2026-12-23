@@ -75,19 +75,21 @@ private fun BookmarkDescriptionScreen(
             style = MaterialTheme.typography.bodyMedium,
         )
 
-        HorizontalDivider(
-            modifier = Modifier.padding(top = 16.dp),
-            color = MaterialTheme.colorScheme.onSurface,
-        )
+        if (description.isNotBlank()) {
+            HorizontalDivider(
+                modifier = Modifier.padding(top = 16.dp),
+                color = MaterialTheme.colorScheme.onSurface,
+            )
 
-        TextWithBlockquote(
-            text = description,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 16.dp),
-            textColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            textSize = MaterialTheme.typography.bodyLarge.fontSize,
-        )
+            TextWithBlockquote(
+                text = description,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 16.dp),
+                textColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                textSize = MaterialTheme.typography.bodyLarge.fontSize,
+            )
+        }
 
         if (AppMode.LINKDING == appMode && !notes.isNullOrBlank()) {
             HorizontalDivider(

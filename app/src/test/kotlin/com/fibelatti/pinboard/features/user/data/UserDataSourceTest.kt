@@ -20,6 +20,7 @@ import com.fibelatti.pinboard.features.tags.domain.model.Tag
 import com.fibelatti.pinboard.features.user.domain.UserCredentials
 import com.fibelatti.pinboard.features.user.domain.UserPreferences
 import com.fibelatti.pinboard.randomBoolean
+import com.fibelatti.pinboard.randomInt
 import com.fibelatti.pinboard.randomString
 import com.google.common.truth.Truth.assertThat
 import io.mockk.Runs
@@ -51,7 +52,7 @@ internal class UserDataSourceTest {
         every { useSplitNav } returns true
         every { followRedirects } returns true
         every { autoFillDescription } returns false
-        every { showDescriptionInLists } returns false
+        every { descriptionLinesInLists } returns 0
         every { defaultPrivate } returns null
         every { defaultReadLater } returns null
         every { editAfterSharing } returns ""
@@ -74,7 +75,7 @@ internal class UserDataSourceTest {
         removedUrlParameters = emptySet(),
         autoFillDescription = false,
         useBlockquote = false,
-        showDescriptionInLists = false,
+        descriptionLinesInLists = 0,
         defaultPrivate = false,
         defaultReadLater = false,
         editAfterSharing = EditAfterSharing.AfterSaving,
@@ -645,25 +646,25 @@ internal class UserDataSourceTest {
         inner class DescriptionInLists {
 
             @Test
-            fun `WHEN getShowDescriptionInLists is called THEN UserSharedPreferences is returned`() {
+            fun `WHEN getDescriptionLinesInLists is called THEN UserSharedPreferences is returned`() {
                 // GIVEN
-                val value = randomBoolean()
-                every { mockUserSharedPreferences.showDescriptionInLists } returns value
+                val value = randomInt()
+                every { mockUserSharedPreferences.descriptionLinesInLists } returns value
 
                 // THEN
-                assertThat(userDataSource.showDescriptionInLists).isEqualTo(value)
+                assertThat(userDataSource.descriptionLinesInLists).isEqualTo(value)
             }
 
             @Test
-            fun `WHEN setShowDescriptionInLists is called THEN UserSharedPreferences is set`() {
+            fun `WHEN setDescriptionLinesInLists is called THEN UserSharedPreferences is set`() {
                 // GIVEN
-                val value = randomBoolean()
+                val value = randomInt()
 
                 // WHEN
-                userDataSource.showDescriptionInLists = value
+                userDataSource.descriptionLinesInLists = value
 
                 // THEN
-                verify { mockUserSharedPreferences.showDescriptionInLists = value }
+                verify { mockUserSharedPreferences.descriptionLinesInLists = value }
             }
         }
 

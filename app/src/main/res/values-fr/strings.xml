@@ -361,7 +361,12 @@
     <string name="user_preferences_use_blockquote">Utiliser un bloc de citation</string>
     <string name="user_preferences_use_blockquote_description">Envelopper la description dans une balise blockquote</string>
     <string name="user_preferences_description_visible_in_lists">Afficher la description dans les listes</string>
-    <string name="user_preferences_description_visible_in_lists_description">Afficher les 5 premières lignes de la description lors de la navigation dans les favoris</string>
+    <string name="user_preferences_description_visible_in_lists_description">Afficher le nombre de lignes sélectionné de la description lors de la navigation dans les favoris</string>
+    <plurals name="user_preferences_description_lines">
+        <item quantity="one">%d ligne</item>
+        <item quantity="many">%d lignes</item>
+        <item quantity="other">%d lignes</item>
+    </plurals>
     <string name="user_preferences_alphabetize_tags">Trier les étiquettes par ordre alphabétique</string>
     <string name="user_preferences_alphabetize_tags_description">Lorsque cette option est activée, les étiquettes sont affichées sous vos favoris dans l\'ordre alphabétique ; sinon, elles apparaissent dans l\'ordre dans lequel vous les avez saisies. Cela ne change pas l\'ordre dans lequel elles sont enregistrées.</string>
     <string name="user_preferences_default_private_label">Privé par défaut</string>

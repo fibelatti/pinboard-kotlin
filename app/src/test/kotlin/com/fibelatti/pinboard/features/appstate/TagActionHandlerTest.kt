@@ -4,7 +4,7 @@ import com.fibelatti.core.platform.ConnectivityInfoProvider
 import com.fibelatti.pinboard.MockDataProvider.createTag
 import com.fibelatti.pinboard.features.user.domain.GetPreferredSortType
 import com.fibelatti.pinboard.features.user.domain.UserRepository
-import com.fibelatti.pinboard.randomBoolean
+import com.fibelatti.pinboard.randomInt
 import com.google.common.truth.Truth.assertThat
 import io.mockk.coJustRun
 import io.mockk.every
@@ -33,7 +33,7 @@ internal class TagActionHandlerTest {
     val mockPreviousContent = PostListContent(
         category = All,
         posts = null,
-        showDescription = false,
+        descriptionLines = 0,
         sortType = mockSortType,
         searchParameters = SearchParameters(),
         shouldLoad = Loaded,
@@ -149,8 +149,8 @@ internal class TagActionHandlerTest {
                 // GIVEN
                 every { mockConnectivityInfoProvider.isConnected() } returns true
 
-                val randomBoolean = randomBoolean()
-                every { mockUserRepository.showDescriptionInLists } returns randomBoolean
+                val randomLines = randomInt()
+                every { mockUserRepository.descriptionLinesInLists } returns randomLines
 
                 // WHEN
                 val result = tagActionHandler.runAction(PostsForTag(createTag()), initialContent)
@@ -160,7 +160,7 @@ internal class TagActionHandlerTest {
                     PostListContent(
                         category = All,
                         posts = null,
-                        showDescription = randomBoolean,
+                        descriptionLines = randomLines,
                         sortType = mockSortType,
                         searchParameters = SearchParameters(tags = listOf(createTag())),
                         shouldLoad = ShouldLoadFirstPage,
@@ -174,8 +174,8 @@ internal class TagActionHandlerTest {
             // GIVEN
             every { mockConnectivityInfoProvider.isConnected() } returns true
 
-            val randomBoolean = randomBoolean()
-            every { mockUserRepository.showDescriptionInLists } returns randomBoolean
+            val randomLines = randomInt()
+            every { mockUserRepository.descriptionLinesInLists } returns randomLines
 
             val postList = mockk<PostList>()
             val current = mockk<PostListContent> {
@@ -190,7 +190,7 @@ internal class TagActionHandlerTest {
                 PostListContent(
                     category = All,
                     posts = postList,
-                    showDescription = randomBoolean,
+                    descriptionLines = randomLines,
                     sortType = mockSortType,
                     searchParameters = SearchParameters(tags = listOf(createTag())),
                     shouldLoad = ShouldLoadFirstPage,

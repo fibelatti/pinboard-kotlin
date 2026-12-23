@@ -11,7 +11,7 @@ internal class PostListContentTest {
     private val nullContent = PostListContent(
         category = mockk(),
         posts = null,
-        showDescription = false,
+        descriptionLines = 0,
         sortType = mockk(),
         searchParameters = mockk(),
         shouldLoad = mockk(),
@@ -26,7 +26,7 @@ internal class PostListContentTest {
             canPaginate = true,
             alphabetizeTags = true,
         ),
-        showDescription = false,
+        descriptionLines = 0,
         sortType = mockk(),
         searchParameters = mockk(),
         shouldLoad = mockk(),

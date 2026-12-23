@@ -361,7 +361,12 @@
     <string name="user_preferences_use_blockquote">Usar cita en bloque</string>
     <string name="user_preferences_use_blockquote_description">Envolver la descripción en una etiqueta blockquote</string>
     <string name="user_preferences_description_visible_in_lists">Mostrar descripción en listas</string>
-    <string name="user_preferences_description_visible_in_lists_description">Mostrar las primeras 5 líneas de la descripción al navegar por los marcadores</string>
+    <string name="user_preferences_description_visible_in_lists_description">Mostrar el número seleccionado de líneas de la descripción al navegar por los marcadores</string>
+    <plurals name="user_preferences_description_lines">
+        <item quantity="one">%d línea</item>
+        <item quantity="many">%d líneas</item>
+        <item quantity="other">%d líneas</item>
+    </plurals>
     <string name="user_preferences_alphabetize_tags">Ordenar etiquetas alfabéticamente</string>
     <string name="user_preferences_alphabetize_tags_description">Cuando está activada, las etiquetas se muestran bajo tus marcadores en orden alfabético; de lo contrario, aparecen en el orden en que las introdujiste. Esto no cambia el orden en que se guardan.</string>
     <string name="user_preferences_default_private_label">Privado por defecto</string>

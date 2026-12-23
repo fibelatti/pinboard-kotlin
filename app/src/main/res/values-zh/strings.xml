@@ -351,7 +351,10 @@
     <string name="user_preferences_use_blockquote">使用引用块</string>
     <string name="user_preferences_use_blockquote_description">将描述包裹在引用块标签中</string>
     <string name="user_preferences_description_visible_in_lists">在列表中显示描述</string>
-    <string name="user_preferences_description_visible_in_lists_description">浏览书签时显示描述的前 5 行</string>
+    <string name="user_preferences_description_visible_in_lists_description">浏览书签时显示所选行数的描述</string>
+    <plurals name="user_preferences_description_lines">
+        <item quantity="other">%d 行</item>
+    </plurals>
     <string name="user_preferences_alphabetize_tags">按字母顺序排列标签</string>
     <string name="user_preferences_alphabetize_tags_description">启用后，书签下方的标签按字母顺序显示；否则按输入顺序显示。这不会更改标签的保存顺序。</string>
     <string name="user_preferences_default_private_label">默认为私有</string>

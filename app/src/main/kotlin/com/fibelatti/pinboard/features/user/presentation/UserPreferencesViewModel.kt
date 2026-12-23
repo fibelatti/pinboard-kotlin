@@ -137,8 +137,8 @@ class UserPreferencesViewModel @Inject constructor(
         userRepository.useBlockquote = value
     }
 
-    fun saveShowDescriptionInLists(value: Boolean) {
-        userRepository.showDescriptionInLists = value
+    fun saveDescriptionLinesInLists(value: Int) {
+        userRepository.descriptionLinesInLists = value
     }
 
     fun saveEditAfterSharing(editAfterSharing: EditAfterSharing) {

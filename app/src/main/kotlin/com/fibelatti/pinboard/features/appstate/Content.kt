@@ -48,7 +48,7 @@ data class LoginContent(
 data class PostListContent(
     val category: ViewCategory,
     val posts: PostList?,
-    val showDescription: Boolean,
+    val descriptionLines: Int,
     val sortType: SortType,
     val searchParameters: SearchParameters,
     val shouldLoad: ShouldLoad,

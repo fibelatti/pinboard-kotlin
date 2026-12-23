@@ -15,6 +15,7 @@ import com.fibelatti.pinboard.features.user.domain.GetPreferredSortType
 import com.fibelatti.pinboard.features.user.domain.UserPreferences
 import com.fibelatti.pinboard.features.user.domain.UserRepository
 import com.fibelatti.pinboard.randomBoolean
+import com.fibelatti.pinboard.randomInt
 import com.google.common.truth.Truth.assertThat
 import io.mockk.clearMocks
 import io.mockk.coEvery
@@ -66,7 +67,7 @@ internal class NavigationActionHandlerTest {
     private val postListContent = PostListContent(
         category = All,
         posts = null,
-        showDescription = false,
+        descriptionLines = 0,
         sortType = mockSortType,
         searchParameters = SearchParameters(),
         shouldLoad = ShouldLoadFirstPage,
@@ -104,15 +105,15 @@ internal class NavigationActionHandlerTest {
 
             every { contentWithHistory.previousContent } returns returnedContent
 
-            val randomBoolean = randomBoolean()
-            every { mockUserRepository.showDescriptionInLists } returns randomBoolean
+            val randomLines = randomInt()
+            every { mockUserRepository.descriptionLinesInLists } returns randomLines
 
             // WHEN
             val result = navigationActionHandler.runAction(NavigateBack, contentWithHistory)
 
             // THEN
             if (contentWithHistory is UserPreferencesContent) {
-                assertThat(result).isEqualTo(postListContent.copy(showDescription = randomBoolean))
+                assertThat(result).isEqualTo(postListContent.copy(descriptionLines = randomLines))
             } else {
                 assertThat(result).isEqualTo(returnedContent)
             }
@@ -135,8 +136,8 @@ internal class NavigationActionHandlerTest {
         @MethodSource("testCases")
         fun `WHEN action is ViewCategory THEN a PostListContent is returned`(category: ViewCategory) = runTest {
             // GIVEN
-            val randomBoolean = randomBoolean()
-            every { mockUserRepository.showDescriptionInLists } returns randomBoolean
+            val randomLines = randomInt()
+            every { mockUserRepository.descriptionLinesInLists } returns randomLines
             every { mockConnectivityInfoProvider.isConnected() } returns false
 
             // WHEN
@@ -147,7 +148,7 @@ internal class NavigationActionHandlerTest {
                 PostListContent(
                     category = category,
                     posts = null,
-                    showDescription = randomBoolean,
+                    descriptionLines = randomLines,
                     sortType = mockSortType,
                     searchParameters = SearchParameters(),
                     shouldLoad = ShouldLoadFirstPage,
@@ -164,8 +165,8 @@ internal class NavigationActionHandlerTest {
             category: ViewCategory,
         ) = runTest {
             // GIVEN
-            val randomBoolean = randomBoolean()
-            every { mockUserRepository.showDescriptionInLists } returns randomBoolean
+            val randomLines = randomInt()
+            every { mockUserRepository.descriptionLinesInLists } returns randomLines
             every { mockConnectivityInfoProvider.isConnected() } returns false
 
             val postList = mockk<PostList>()
@@ -181,7 +182,7 @@ internal class NavigationActionHandlerTest {
                 PostListContent(
                     category = category,
                     posts = postList,
-                    showDescription = randomBoolean,
+                    descriptionLines = randomLines,
                     sortType = mockSortType,
                     searchParameters = SearchParameters(),
                     shouldLoad = ShouldLoadFirstPage,
@@ -781,7 +782,7 @@ internal class NavigationActionHandlerTest {
             runTest {
                 // GIVEN
                 every { mockConnectivityInfoProvider.isConnected() } returns false
-                every { mockUserRepository.showDescriptionInLists } returns true
+                every { mockUserRepository.descriptionLinesInLists } returns 5
 
                 val content = UserPreferencesContent(
                     userPreferences = mockk(),
@@ -798,7 +799,7 @@ internal class NavigationActionHandlerTest {
                         shouldLoad = false,
                         isConnected = false,
                         previousContent = postListContent.copy(
-                            showDescription = true,
+                            descriptionLines = 5,
                             shouldLoad = ShouldLoadFirstPage,
                         ),
                     ),

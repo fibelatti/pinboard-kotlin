@@ -59,7 +59,7 @@ class NavigationActionHandler @Inject constructor(
     }
 
     private fun UserPreferencesContent.refreshedPreviousContent(): PostListContent = previousContent.copy(
-        showDescription = userRepository.showDescriptionInLists,
+        descriptionLines = userRepository.descriptionLinesInLists,
         shouldLoad = ShouldLoadFirstPage,
     )
 
@@ -80,7 +80,7 @@ class NavigationActionHandler @Inject constructor(
             category = action,
             // Use the current posts for a smoother transition until the category posts are loaded
             posts = (currentContent as? PostListContent)?.posts,
-            showDescription = userRepository.showDescriptionInLists,
+            descriptionLines = userRepository.descriptionLinesInLists,
             sortType = getPreferredSortType(),
             searchParameters = SearchParameters(),
             shouldLoad = ShouldLoadFirstPage,

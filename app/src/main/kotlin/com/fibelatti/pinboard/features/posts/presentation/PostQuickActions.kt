@@ -192,7 +192,9 @@ sealed class PostQuickActions(
             appMode: AppMode,
             tagsClipboard: List<Tag> = emptyList(),
         ): List<PostQuickActions> = buildList {
-            if (post.displayDescription.isNotBlank()) {
+            val hasNotes: Boolean = AppMode.LINKDING == appMode && !post.notes.isNullOrBlank()
+
+            if (post.displayDescription.isNotBlank() || hasNotes) {
                 add(ExpandDescription(post))
             }
 

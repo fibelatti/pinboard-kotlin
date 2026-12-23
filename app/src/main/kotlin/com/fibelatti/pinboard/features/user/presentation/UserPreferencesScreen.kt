@@ -58,6 +58,7 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
@@ -76,6 +77,7 @@ import com.fibelatti.pinboard.core.android.composable.LocalAppCompatActivity
 import com.fibelatti.pinboard.core.android.composable.LocalAppMessages
 import com.fibelatti.pinboard.core.android.composable.RadioSelectionDialogBottomSheet
 import com.fibelatti.pinboard.core.android.composable.SelectionDialogCustomizationBottomSheet
+import com.fibelatti.pinboard.core.android.composable.SettingSlider
 import com.fibelatti.pinboard.core.android.composable.SettingToggle
 import com.fibelatti.pinboard.core.android.getWindowSizeClass
 import com.fibelatti.pinboard.core.android.icons.AppIcons
@@ -106,6 +108,8 @@ import com.fibelatti.ui.preview.PreviewAll
 import com.fibelatti.ui.theme.ExtendedTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+
+private val DescriptionLinesRange: IntRange = 0..50
 
 @Composable
 fun UserPreferencesScreen(
@@ -218,7 +222,7 @@ private fun AppPreferencesContent(
         onPreferredViewChange = userPreferencesViewModel::savePreferredDetailsView,
         onUseSplitNavChange = userPreferencesViewModel::saveUseSplitNav,
         onMarkAsReadOnOpenChange = userPreferencesViewModel::saveMarkAsReadOnOpen,
-        onShowDescriptionInListsChange = userPreferencesViewModel::saveShowDescriptionInLists,
+        onDescriptionLinesInListsChange = userPreferencesViewModel::saveDescriptionLinesInLists,
         onAlphabetizeTagsChange = userPreferencesViewModel::saveAlphabetizeTags,
         modifier = modifier,
     )
@@ -239,7 +243,7 @@ private fun AppPreferencesContent(
     onPreferredViewChange: (PreferredDetailsView) -> Unit,
     onUseSplitNavChange: (Boolean) -> Unit,
     onMarkAsReadOnOpenChange: (Boolean) -> Unit,
-    onShowDescriptionInListsChange: (Boolean) -> Unit,
+    onDescriptionLinesInListsChange: (Int) -> Unit,
     onAlphabetizeTagsChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -362,13 +366,17 @@ private fun AppPreferencesContent(
             }
 
             item { shape: Shape ->
-                SettingToggle(
+                SettingSlider(
                     title = stringResource(id = R.string.user_preferences_description_visible_in_lists),
                     description = stringResource(
                         id = R.string.user_preferences_description_visible_in_lists_description,
                     ),
-                    checked = userPreferences.showDescriptionInLists,
-                    onCheckedChange = onShowDescriptionInListsChange,
+                    value = userPreferences.descriptionLinesInLists,
+                    valueRange = DescriptionLinesRange,
+                    valueLabel = { lines: Int ->
+                        pluralStringResource(id = R.plurals.user_preferences_description_lines, count = lines, lines)
+                    },
+                    onValueChange = onDescriptionLinesInListsChange,
                     shape = shape,
                 )
             }
@@ -1016,7 +1024,7 @@ private fun AppPreferencesContentPreview(
             onPreferredViewChange = {},
             onUseSplitNavChange = {},
             onMarkAsReadOnOpenChange = {},
-            onShowDescriptionInListsChange = {},
+            onDescriptionLinesInListsChange = {},
             onAlphabetizeTagsChange = {},
             modifier = Modifier.safeDrawingPadding(),
         )

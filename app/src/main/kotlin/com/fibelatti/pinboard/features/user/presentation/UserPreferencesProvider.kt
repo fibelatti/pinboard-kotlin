@@ -29,7 +29,7 @@ class UserPreferencesProvider : PreviewParameterProvider<UserPreferences> {
                 removedUrlParameters = emptySet(),
                 autoFillDescription = true,
                 useBlockquote = true,
-                showDescriptionInLists = true,
+                descriptionLinesInLists = 5,
                 defaultPrivate = false,
                 defaultReadLater = false,
                 editAfterSharing = EditAfterSharing.AfterSaving,

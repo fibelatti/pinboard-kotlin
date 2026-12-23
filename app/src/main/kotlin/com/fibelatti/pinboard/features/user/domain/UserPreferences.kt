@@ -23,7 +23,7 @@ data class UserPreferences(
     val removedUrlParameters: Set<String>,
     val autoFillDescription: Boolean,
     val useBlockquote: Boolean,
-    val showDescriptionInLists: Boolean,
+    val descriptionLinesInLists: Int,
     val defaultPrivate: Boolean,
     val defaultReadLater: Boolean,
     val editAfterSharing: EditAfterSharing,

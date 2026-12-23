@@ -203,10 +203,10 @@ class UserDataSource @Inject constructor(
             updateCurrentPreferences()
         }
 
-    override var showDescriptionInLists: Boolean
-        get() = userSharedPreferences.showDescriptionInLists
+    override var descriptionLinesInLists: Int
+        get() = userSharedPreferences.descriptionLinesInLists
         set(value) {
-            userSharedPreferences.showDescriptionInLists = value
+            userSharedPreferences.descriptionLinesInLists = value
             updateCurrentPreferences()
         }
 
@@ -283,7 +283,7 @@ class UserDataSource @Inject constructor(
         removedUrlParameters = removedUrlParameters,
         autoFillDescription = autoFillDescription,
         useBlockquote = useBlockquote,
-        showDescriptionInLists = showDescriptionInLists,
+        descriptionLinesInLists = descriptionLinesInLists,
         defaultPrivate = defaultPrivate ?: false,
         defaultReadLater = defaultReadLater ?: false,
         editAfterSharing = editAfterSharing,
