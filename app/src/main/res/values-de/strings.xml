@@ -354,8 +354,8 @@
     <string name="user_preferences_description_auto_fill_description">Beim Teilen eines Lesezeichens zur App automatisch die Seitendetails abrufen. Erhöht die Ladezeit beim Speichern eines Lesezeichens über die Freigabe-Aktion</string>
     <string name="user_preferences_use_blockquote">Blockzitat verwenden</string>
     <string name="user_preferences_use_blockquote_description">Die Beschreibung in ein Blockzitat-Tag einschließen</string>
-    <string name="user_preferences_description_visible_in_lists">Beschreibung in Listen anzeigen</string>
-    <string name="user_preferences_description_visible_in_lists_description">Die ausgewählte Anzahl an Zeilen der Beschreibung beim Durchsuchen von Lesezeichen anzeigen</string>
+    <string name="user_preferences_description_visible_in_lists">Beschreibung in Listen</string>
+    <string name="user_preferences_description_visible_in_lists_description">Wählen Sie, wie viele Zeilen der Beschreibung beim Durchsuchen von Lesezeichen angezeigt werden. Bei 0 wird sie ausgeblendet.</string>
     <plurals name="user_preferences_description_lines">
         <item quantity="one">%d Zeile</item>
         <item quantity="other">%d Zeilen</item>

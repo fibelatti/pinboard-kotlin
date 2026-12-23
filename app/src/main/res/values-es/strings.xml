@@ -360,8 +360,8 @@
     <string name="user_preferences_description_auto_fill_description">Obtener automáticamente los detalles de la página al compartir un marcador con la app. Aumenta el tiempo de carga al guardar un marcador mediante la acción de compartir</string>
     <string name="user_preferences_use_blockquote">Usar cita en bloque</string>
     <string name="user_preferences_use_blockquote_description">Envolver la descripción en una etiqueta blockquote</string>
-    <string name="user_preferences_description_visible_in_lists">Mostrar descripción en listas</string>
-    <string name="user_preferences_description_visible_in_lists_description">Mostrar el número seleccionado de líneas de la descripción al navegar por los marcadores</string>
+    <string name="user_preferences_description_visible_in_lists">Descripción en listas</string>
+    <string name="user_preferences_description_visible_in_lists_description">Elige cuántas líneas de la descripción mostrar al navegar por los marcadores. Selecciona 0 para ocultarla.</string>
     <plurals name="user_preferences_description_lines">
         <item quantity="one">%d línea</item>
         <item quantity="many">%d líneas</item>

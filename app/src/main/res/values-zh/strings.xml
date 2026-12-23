@@ -350,8 +350,8 @@
     <string name="user_preferences_description_auto_fill_description">分享书签到应用时自动获取页面详情。通过分享操作保存书签时会增加加载时间</string>
     <string name="user_preferences_use_blockquote">使用引用块</string>
     <string name="user_preferences_use_blockquote_description">将描述包裹在引用块标签中</string>
-    <string name="user_preferences_description_visible_in_lists">在列表中显示描述</string>
-    <string name="user_preferences_description_visible_in_lists_description">浏览书签时显示所选行数的描述</string>
+    <string name="user_preferences_description_visible_in_lists">列表中的描述</string>
+    <string name="user_preferences_description_visible_in_lists_description">选择浏览书签时显示的描述行数。设为 0 可隐藏描述。</string>
     <plurals name="user_preferences_description_lines">
         <item quantity="other">%d 行</item>
     </plurals>

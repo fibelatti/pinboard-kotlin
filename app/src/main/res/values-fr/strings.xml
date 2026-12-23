@@ -360,8 +360,8 @@
     <string name="user_preferences_description_auto_fill_description">Obtenir automatiquement les détails de la page lors du partage d\'un favori vers l\'application. Augmente le temps de chargement lors de l\'enregistrement d\'un favori via l\'action de partage</string>
     <string name="user_preferences_use_blockquote">Utiliser un bloc de citation</string>
     <string name="user_preferences_use_blockquote_description">Envelopper la description dans une balise blockquote</string>
-    <string name="user_preferences_description_visible_in_lists">Afficher la description dans les listes</string>
-    <string name="user_preferences_description_visible_in_lists_description">Afficher le nombre de lignes sélectionné de la description lors de la navigation dans les favoris</string>
+    <string name="user_preferences_description_visible_in_lists">Description dans les listes</string>
+    <string name="user_preferences_description_visible_in_lists_description">Choisissez le nombre de lignes de la description à afficher lors de la navigation dans les favoris. Sélectionnez 0 pour la masquer.</string>
     <plurals name="user_preferences_description_lines">
         <item quantity="one">%d ligne</item>
         <item quantity="many">%d lignes</item>
